@@ -11,7 +11,7 @@ function App() {
   return (
     <Router>
       <BlockchainProvider>
-        <div className="min-h-screen bg-gray-900">
+        <div className="min-h-screen" style={{backgroundColor: '#21211f'}}>
           <Navbar />
           <Toaster
             position="top-right"

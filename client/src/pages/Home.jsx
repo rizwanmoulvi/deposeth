@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import arbitrumLogo from '../../assets/arbitrum-logo.png';
+import brandLogo from '../../assets/logo.png';
 // Aave logo will be added when available
 const aaveLogo = "data:image/svg+xml;base64," + btoa(`<svg width="266" height="139" viewBox="0 0 266 139" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M97.5418 138.533C112.461 138.533 124.556 126.438 124.556 111.518C124.556 96.5987 112.461 84.5039 97.5418 84.5039C82.6221 84.5039 70.5273 96.5987 70.5273 111.518C70.5273 126.438 82.6221 138.533 97.5418 138.533Z" fill="#ffffff"/>
@@ -43,23 +44,23 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900">
+    <div className="min-h-screen" style={{background: `linear-gradient(to bottom, #21211f, #1a1a18, #21211f)`}}>
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         {/* Animated background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 via-purple-600/10 to-pink-600/10 animate-pulse"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-lime-400/10 via-lime-500/10 to-lime-600/10 animate-pulse" style={{background: 'linear-gradient(to right, #c1e32810, #c1e32815, #c1e32810)'}}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-full mb-8">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8" style={{backgroundColor: '#c1e32820', borderColor: '#c1e32840', border: '1px solid'}}>
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{backgroundColor: '#c1e328'}}></span>
+                <span className="relative inline-flex rounded-full h-2 w-2" style={{backgroundColor: '#c1e328'}}></span>
               </span>
-              <span className="text-sm text-blue-400 font-medium">Now live on Arbitrum Sepolia</span>
+              <span className="text-sm font-medium" style={{color: '#c1e328'}}>Now live on Arbitrum Sepolia</span>
             </div>
 
-            <h1 className="text-6xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
+            <h1 className="text-6xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-white via-lime-100 bg-clip-text text-transparent" style={{backgroundImage: `linear-gradient(to right, #ffffff, #c1e32880, #ffffff)`}}>
               The Future of Rental Security Deposits
               <br />
               Secure, Decentralized, and Yield-Generating
@@ -72,15 +73,17 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <button
                 onClick={() => navigate('/role-selection')}
-                className="group relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-lg overflow-hidden transition-all hover:shadow-2xl hover:shadow-blue-500/50 hover:scale-105"
+                className="group relative  px-8 py-4 rounded-lg font-semibold text-lg overflow-hidden transition-all hover:shadow-2xl hover:scale-105"
+                style={{backgroundColor: '#c1e328', color: '#21211f', boxShadow: 'rgba(193, 227, 40, 0.5) 0px 0px 20px'}}
               >
-                <span className="relative z-10">Get Started</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span className="relative z-10 group-hover:text-[#c1e328] transition-colors ">Get Started</span>
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{background: 'linear-gradient(to right, #21211f, #21211f)'}}></div>
               </button>
               
               <button
                 onClick={() => document.getElementById('how-it-works').scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-4 bg-white/5 backdrop-blur-sm border border-white/10 text-white rounded-lg font-semibold text-lg hover:bg-white/10 transition-all"
+                className="px-8 py-4 backdrop-blur-sm rounded-lg font-semibold text-lg transition-all hover:scale-105"
+                style={{backgroundColor: 'rgba(33, 33, 31, 0.8)', border: '1px solid #c1e32840', color: '#c1e328'}}
               >
                 Learn More
               </button>
@@ -91,22 +94,22 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-20 border-t border-white/10">
             {stats.map((stat, idx) => (
               <div key={idx} className="text-center">
-                <div className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">
+                <div className="text-4xl font-bold mb-2" style={{color: '#c1e328'}}>
                   {stat.value}
                 </div>
                 <div className="text-gray-400 text-sm">{stat.label}</div>
               </div>
             ))}
-            <div className="text-center text-gray-400">Expected</div>
+            <div className="text-center text-gray-400" style={{color: '#c1e328'}}>*Expected</div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section id="how-it-works" className="py-20 bg-gray-900/50">
+      <section id="how-it-works" className="py-20" style={{backgroundColor: '#21211f80'}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-blue-400 font-semibold text-sm uppercase tracking-wide">Core Features</span>
+            <span className="font-semibold text-sm uppercase tracking-wide" style={{color: '#c1e328'}}>Core Features</span>
             <h2 className="text-4xl md:text-5xl font-bold text-white mt-4 mb-4">
               Built for Modern Rentals
             </h2>
@@ -122,9 +125,14 @@ export default function Home() {
                 onMouseEnter={() => setActiveFeature(idx)}
                 className={`relative p-8 rounded-2xl border transition-all cursor-pointer ${
                   activeFeature === idx
-                    ? 'bg-gradient-to-br from-blue-600/20 to-purple-600/20 border-blue-500/50 shadow-xl shadow-blue-500/10'
-                    : 'bg-white/5 border-white/10 hover:border-white/20'
+                    ? 'shadow-xl'
+                    : 'hover:border-white/20'
                 }`}
+                style={{
+                  backgroundColor: activeFeature === idx ? '#c1e32820' : 'rgba(255,255,255,0.05)',
+                  borderColor: activeFeature === idx ? '#c1e32850' : 'rgba(255,255,255,0.1)',
+                  boxShadow: activeFeature === idx ? 'rgba(193, 227, 40, 0.1) 0px 10px 40px' : 'none'
+                }}
               >
                 <div className="text-5xl mb-4">{feature.icon}</div>
                 <h3 className="text-2xl font-bold text-white mb-3">{feature.title}</h3>
@@ -139,7 +147,7 @@ export default function Home() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-purple-400 font-semibold text-sm uppercase tracking-wide">Process</span>
+            <span className="font-semibold text-sm uppercase tracking-wide" style={{color: '#c1e328'}}>Process</span>
             <h2 className="text-4xl md:text-5xl font-bold text-white mt-4 mb-4">
               Simple Four-Step Process
             </h2>
@@ -170,7 +178,7 @@ export default function Home() {
             ].map((item, idx) => (
               <div key={idx} className="relative">
                 <div className="text-7xl font-bold text-white/5 mb-4">{item.step}</div>
-                <div className="absolute top-0 left-0 text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                <div className="absolute top-0 left-0 text-2xl font-bold" style={{color: '#c1e328'}}>
                   {item.step}
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-3 mt-8">{item.title}</h3>
@@ -182,10 +190,10 @@ export default function Home() {
       </section>
 
       {/* Tech Stack */}
-      <section className="py-20 bg-gray-900/50">
+      <section className="py-20" style={{backgroundColor: '#21211f80'}}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <span className="text-blue-400 font-semibold text-sm uppercase tracking-wide">Technology</span>
+            <span className="font-semibold text-sm uppercase tracking-wide" style={{color: '#c1e328'}}>Technology</span>
             <h2 className="text-4xl md:text-5xl font-bold text-white mt-4 mb-4">
               Powered by Leading Protocols
             </h2>
@@ -196,28 +204,28 @@ export default function Home() {
               {
                 name: 'Arbitrum',
                 description: 'High-speed, low-cost L2 blockchain with Ethereum security',
-                color: 'from-purple-500 to-pink-500',
+                color: '#21211f',
                 image: arbitrumLogo,
                 imageType: 'logo'
               },
               {
                 name: 'Aave Protocol',
                 description: 'Leading DeFi lending protocol for automatic yield generation',
-                color: 'from-blue-500 to-cyan-500',
+                color: '#c1e328',
                 image: aaveLogo,
                 imageType: 'logo'
               },
               {
                 name: 'Smart Contracts',
                 description: 'Audited, secure escrow contracts for transparent agreements',
-                color: 'from-green-500 to-emerald-500',
+                color: '#21211f',
                 icon: '📜',
                 imageType: 'icon'
               }
             ].map((tech, idx) => (
               <div key={idx} className="p-8 bg-white/5 rounded-2xl border border-white/10 hover:border-white/20 transition-all group">
                 {tech.imageType === 'logo' ? (
-                  <div className={`w-16 h-16 rounded-lg bg-gradient-to-r ${tech.color} p-3 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform`}>
+                  <div className="w-16 h-16 rounded-lg p-3 mb-4 flex items-center justify-center group-hover:scale-110 transition-transform" style={{backgroundColor: tech.color}}>
                     {tech.image ? (
                       <img 
                         src={tech.image} 
@@ -225,7 +233,7 @@ export default function Home() {
                         className="w-full h-full object-contain"
                       />
                     ) : (
-                      <div className={`w-full h-full rounded-lg bg-gradient-to-r ${tech.color} flex items-center justify-center`}>
+                      <div className="w-full h-full rounded-lg flex items-center justify-center" style={{backgroundColor: tech.color}}>
                         <span className="text-white font-bold text-lg">
                           {tech.name === 'Arbitrum' ? '🔷' : '🏛️'}
                         </span>
@@ -233,7 +241,7 @@ export default function Home() {
                     )}
                   </div>
                 ) : (
-                  <div className="w-16 h-16 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                  <div className="w-16 h-16 rounded-lg mb-4 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform" style={{backgroundColor: tech.color}}>
                     {tech.icon}
                   </div>
                 )}
@@ -248,8 +256,8 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="relative p-12 rounded-3xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10 animate-pulse"></div>
+          <div className="relative p-12 rounded-3xl border overflow-hidden" style={{backgroundColor: '#c1e32820', borderColor: '#c1e32830'}}>
+            <div className="absolute inset-0 animate-pulse" style={{backgroundColor: '#c1e32810'}}></div>
             <div className="relative z-10">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
                 Ready to Get Started?
@@ -259,7 +267,8 @@ export default function Home() {
               </p>
               <button
                 onClick={() => navigate('/role-selection')}
-                className="px-10 py-5 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-lg hover:shadow-2xl hover:shadow-blue-500/50 transition-all hover:scale-105"
+                className="px-10 py-5 rounded-lg font-semibold text-lg transition-all hover:scale-105"
+                style={{backgroundColor: '#c1e328', color: '#21211f', boxShadow: 'rgba(193, 227, 40, 0.5) 0px 0px 20px'}}
               >
                 Launch App
               </button>

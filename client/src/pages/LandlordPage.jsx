@@ -31,9 +31,9 @@ export default function LandlordPage() {
 
   if (!account) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 pt-24 pb-12 flex items-center justify-center">
+      <div className="min-h-screen pt-24 pb-12 flex items-center justify-center" style={{background: 'linear-gradient(to bottom, #21211f, #1a1a18, #21211f)'}}>
         <div className="text-center">
-          <div className="w-16 h-16 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center text-3xl mb-6 mx-auto">
+          <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl mb-6 mx-auto" style={{backgroundColor: 'rgba(193, 227, 40, 0.2)'}}>
             🔒
           </div>
           <h2 className="text-2xl font-bold text-white mb-4">Wallet Not Connected</h2>
@@ -44,11 +44,11 @@ export default function LandlordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 pt-24 pb-12">
+    <div className="min-h-screen pt-24 pb-12" style={{background: 'linear-gradient(to bottom, #21211f, #1a1a18, #21211f)'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-white via-gray-100 bg-clip-text text-transparent" style={{background: 'linear-gradient(to right, white, #c1e328)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>
             Landlord Dashboard
           </h1>
           <p className="text-gray-400 text-lg">
@@ -62,9 +62,10 @@ export default function LandlordPage() {
             onClick={() => handleTabChange('agreements')}
             className={`px-6 py-3 rounded-lg font-semibold transition-all ${
               activeTab === 'agreements'
-                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                ? 'text-white shadow-lg'
                 : 'text-gray-400 hover:text-white'
             }`}
+            style={activeTab === 'agreements' ? { background: '#c1e328', color: '#21211f', boxShadow: '0 10px 25px rgba(193, 227, 40, 0.3)' } : {}}
           >
             My Agreements
           </button>
@@ -72,9 +73,10 @@ export default function LandlordPage() {
             onClick={() => handleTabChange('create')}
             className={`px-6 py-3 rounded-lg font-semibold transition-all ${
               activeTab === 'create'
-                ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
+                ? 'text-white shadow-lg'
                 : 'text-gray-400 hover:text-white'
             }`}
+            style={activeTab === 'create' ? { background: '#c1e328', color: '#21211f', boxShadow: '0 10px 25px rgba(193, 227, 40, 0.3)' } : {}}
           >
             Create New
           </button>

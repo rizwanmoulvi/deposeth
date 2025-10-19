@@ -117,7 +117,7 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center text-2xl">
+          <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl" style={{backgroundColor: '#c1e328'}}>
             📝
           </div>
           <div>
@@ -131,7 +131,7 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
         {/* Section 1: Parties */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold" style={{backgroundColor: '#c1e32820', color: '#c1e328'}}>
               1
             </div>
             <h3 className="text-lg font-semibold text-white">Agreement Parties</h3>
@@ -163,7 +163,7 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
         {/* Section 2: Timeline */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold" style={{backgroundColor: '#21211f80', color: '#c1e328'}}>
               2
             </div>
             <h3 className="text-lg font-semibold text-white">Agreement Timeline</h3>
@@ -231,7 +231,7 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
         {/* Section 3: Property Details */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center text-green-400 font-bold">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold" style={{backgroundColor: '#c1e32820', color: '#c1e328'}}>
               3
             </div>
             <h3 className="text-lg font-semibold text-white">Property Information</h3>
@@ -265,7 +265,7 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
         {/* Section 4: Financial Details */}
         <div className="space-y-4">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold">
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center font-bold" style={{backgroundColor: '#21211f80', color: '#c1e328'}}>
               4
             </div>
             <h3 className="text-lg font-semibold text-white">Financial Details</h3>
@@ -335,8 +335,9 @@ const CreateAgreementForm = ({ onAgreementCreated }) => {
             className={`group relative px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 ${
               isLoading 
                 ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
-                : 'bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white hover:shadow-2xl hover:shadow-purple-500/50 hover:scale-105 hover:-translate-y-0.5'
+                : 'hover:scale-105 hover:-translate-y-0.5'
             }`}
+            style={!isLoading ? {backgroundColor: '#c1e328', color: '#21211f', boxShadow: 'rgba(193, 227, 40, 0.5) 0px 0px 20px'} : {}}
           >
             <span className="flex items-center gap-2">
               {isLoading ? (

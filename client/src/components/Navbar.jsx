@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useBlockchain } from '../contexts/BlockchainContext';
 import { showSuccess } from '../utils/toast';
+import brandIcon from '../../assets/icon.png';
 
 export default function Navbar() {
   const location = useLocation();
@@ -82,15 +83,19 @@ export default function Navbar() {
   const isOnDashboard = location.pathname === '/landlord' || location.pathname === '/tenant';
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-xl border-b border-white/10">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b" style={{backgroundColor: '#21211f80', borderColor: '#c1e32820'}}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center font-bold text-white text-xl group-hover:scale-110 transition-transform">
-              D
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform" style={{backgroundColor: '#c1e328'}}>
+              <img 
+                src={brandIcon} 
+                alt="DeposETH" 
+                className="w-8 h-8 object-contain"
+              />
             </div>
-            <span className="text-xl font-bold text-white">DeposETH</span>
+            <span className="text-xl font-bold" style={{color: '#c1e328'}}>DeposETH</span>
           </Link>
 
           {/* Navigation Links */}
@@ -101,7 +106,8 @@ export default function Navbar() {
                 <div className="relative" ref={dropdownRef}>
                   <button
                     onClick={() => setIsRoleDropdownOpen(!isRoleDropdownOpen)}
-                    className="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-all"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg border transition-all"
+                    style={{backgroundColor: 'rgba(33, 33, 31, 0.8)', borderColor: '#c1e32820'}}
                   >
                     <span className="text-sm font-medium text-white capitalize">
                       {selectedRole}
@@ -127,7 +133,7 @@ export default function Navbar() {
                           selectedRole === 'landlord' ? 'bg-white/5' : ''
                         }`}
                       >
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 flex items-center justify-center text-lg">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center text-lg" style={{backgroundColor: '#c1e328'}}>
                           🏠
                         </div>
                         <div>
@@ -141,7 +147,7 @@ export default function Navbar() {
                           selectedRole === 'tenant' ? 'bg-white/5' : ''
                         }`}
                       >
-                        <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-600 to-purple-500 flex items-center justify-center text-lg">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center text-lg" style={{backgroundColor: '#21211f'}}>
                           👤
                         </div>
                         <div>
@@ -166,7 +172,8 @@ export default function Navbar() {
                         </Link>
                         <Link
                           to="/landlord?tab=create"
-                          className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-blue-500/50 transition-all hover:scale-105"
+                          className="px-4 py-2 rounded-lg font-semibold text-sm transition-all hover:scale-105"
+                          style={{backgroundColor: '#c1e328', color: '#21211f', boxShadow: '0 10px 25px rgba(193, 227, 40, 0.3)'}}
                         >
                           Create Agreement
                         </Link>
@@ -192,9 +199,10 @@ export default function Navbar() {
               <div className="relative" ref={walletDropdownRef}>
                 <button
                   onClick={() => setIsWalletDropdownOpen(!isWalletDropdownOpen)}
-                  className="flex items-center gap-3 px-4 py-2 bg-white/5 rounded-lg border border-white/10 hover:bg-white/10 transition-all cursor-pointer"
+                  className="flex items-center gap-3 px-4 py-2 rounded-lg border transition-all cursor-pointer"
+                  style={{backgroundColor: 'rgba(33, 33, 31, 0.8)', borderColor: '#c1e32820'}}
                 >
-                  <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                  <div className="w-2 h-2 rounded-full" style={{backgroundColor: '#c1e328'}}></div>
                   <span className="text-sm font-mono text-white">{formatAddress(account)}</span>
                   <svg
                     className={`w-4 h-4 text-gray-400 transition-transform ${
@@ -226,8 +234,8 @@ export default function Navbar() {
                         onClick={copyAddressToClipboard}
                         className="w-full px-4 py-2.5 text-left flex items-center gap-3 hover:bg-white/10 rounded-lg transition-colors group"
                       >
-                        <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
-                          <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors" style={{backgroundColor: '#c1e32820'}}>
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{color: '#c1e328'}}>
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                           </svg>
                         </div>
@@ -258,7 +266,8 @@ export default function Navbar() {
             ) : (
               <button
                 onClick={handleConnectWallet}
-                className="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold text-sm hover:shadow-lg hover:shadow-blue-500/50 transition-all hover:scale-105"
+                className="px-6 py-2 rounded-lg font-semibold text-sm transition-all hover:scale-105"
+                style={{backgroundColor: '#c1e328', color: '#21211f', boxShadow: 'rgba(193, 227, 40, 0.5) 0px 0px 10px'}}
               >
                 Connect Wallet
               </button>

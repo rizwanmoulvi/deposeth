@@ -73,9 +73,10 @@ const LandlordDashboard = forwardRef((props, ref) => {
       onClick={() => setActiveTab(id)}
       className={`px-6 py-3 rounded-lg font-medium transition-all ${
         activeTab === id
-          ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg shadow-blue-500/50'
+          ? 'text-white shadow-lg' 
           : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'
       }`}
+      style={activeTab === id ? { background: '#c1e328', boxShadow: '0 10px 25px rgba(193, 227, 40, 0.3)' } : {}}
     >
       {label} {count !== undefined && (
         <span className={`ml-2 px-2 py-0.5 rounded-full text-xs ${
@@ -119,7 +120,7 @@ const LandlordDashboard = forwardRef((props, ref) => {
   if (vaults.length === 0) {
     return (
       <div className="bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10 p-12 text-center">
-        <div className="w-16 h-16 rounded-xl bg-gradient-to-r from-blue-600/20 to-purple-600/20 flex items-center justify-center text-3xl mb-4 mx-auto">
+        <div className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl mb-4 mx-auto" style={{backgroundColor: 'rgba(193, 227, 40, 0.2)'}}>
           🏠
         </div>
         <h3 className="text-2xl font-bold text-white mb-2">No Agreements Yet</h3>

@@ -270,8 +270,8 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
     : { label: 'Pending', icon: '⏳', gradient: 'from-yellow-500 to-orange-500', bg: 'bg-yellow-500/10', border: 'border-yellow-500/30' };
 
   const roleConfig = userRole === 'landlord'
-    ? { gradient: 'from-blue-600 to-blue-500', icon: '🏠', label: 'Landlord' }
-    : { gradient: 'from-purple-600 to-purple-500', icon: '👤', label: 'Tenant' };
+    ? { icon: '🏠', label: 'Landlord', bgColor: '#c1e328' }
+    : { icon: '👤', label: 'Tenant', bgColor: '#21211f' };
   
   return (
     <div className={`group relative bg-gradient-to-br from-white/10 to-white/5 backdrop-blur-xl rounded-2xl border ${statusConfig.border} 
@@ -284,7 +284,7 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
         <div className="flex items-start justify-between">
           <div className="flex-1">
             <div className="flex items-center gap-3 mb-2">
-              <div className={`w-10 h-10 rounded-xl bg-gradient-to-r ${roleConfig.gradient} flex items-center justify-center text-xl shadow-lg`}>
+              <div className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow-lg`} style={{backgroundColor: roleConfig.bgColor}}>
                 {roleConfig.icon}
               </div>
               <div>
@@ -304,8 +304,7 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
               <span>{statusConfig.icon}</span>
               {statusConfig.label}
             </span>
-            <span className={`px-3 py-1 rounded-lg text-xs font-medium bg-gradient-to-r ${roleConfig.gradient} 
-                           text-white shadow-lg`}>
+            <span className={`px-3 py-1 rounded-lg text-xs font-medium text-white shadow-lg`} style={{backgroundColor: roleConfig.bgColor}}>
               {roleConfig.label}
             </span>
           </div>
@@ -321,7 +320,7 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm text-white">{formatAddress(vault.landlord)}</span>
               {isLandlord && (
-                <span className="px-2 py-0.5 bg-blue-500/20 border border-blue-500/30 rounded-full text-xs text-blue-400 font-medium">
+                <span className="px-2 py-0.5 rounded-full text-xs font-medium" style={{backgroundColor: 'rgba(193, 227, 40, 0.2)', border: '1px solid rgba(193, 227, 40, 0.3)', color: '#c1e328'}}>
                   You
                 </span>
               )}
@@ -335,7 +334,7 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm text-white">{formatAddress(vault.tenant)}</span>
               {isTenant && (
-                <span className="px-2 py-0.5 bg-purple-500/20 border border-purple-500/30 rounded-full text-xs text-purple-400 font-medium">
+                <span className="px-2 py-0.5 rounded-full text-xs font-medium" style={{backgroundColor: 'rgba(33, 33, 31, 0.8)', border: '1px solid rgba(193, 227, 40, 0.3)', color: '#c1e328'}}>
                   You
                 </span>
               )}
@@ -451,11 +450,8 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
               <button 
                 onClick={handleDeposit}
                 disabled={isActionLoading || depositLoading}
-                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 
-                          ${(isActionLoading || depositLoading)
-                            ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
-                            : 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:shadow-xl hover:shadow-purple-500/50 hover:scale-105'
-                          } flex items-center justify-center gap-2`}
+                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 ${(isActionLoading || depositLoading) ? 'cursor-not-allowed' : 'hover:scale-105'}`}
+                style={(isActionLoading || depositLoading) ? {backgroundColor: '#6b7280', color: '#9ca3af'} : {backgroundColor: '#c1e328', color: '#21211f', boxShadow: '0 20px 50px rgba(193, 227, 40, 0.3)'}}
               >
                 {(isActionLoading || depositLoading) ? (
                   <>
@@ -478,11 +474,8 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
               <button
                 onClick={() => handlePayRent(vault.currentMonthIndex)}
                 disabled={isActionLoading}
-                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200
-                          ${isActionLoading
-                            ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
-                            : 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:shadow-xl hover:shadow-blue-500/50 hover:scale-105'
-                          } flex items-center justify-center gap-2`}
+                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 ${isActionLoading ? 'cursor-not-allowed' : 'hover:scale-105'}`}
+                style={isActionLoading ? {backgroundColor: '#6b7280', color: '#9ca3af'} : {backgroundColor: '#c1e328', color: '#21211f', boxShadow: '0 20px 50px rgba(193, 227, 40, 0.3)'}}
               >
                 {isActionLoading ? (
                   <>
@@ -505,11 +498,8 @@ const VaultCard = ({ vaultId, vaultAddress, userRole, onRefresh, cachedData }) =
               <button
                 onClick={handleSettle}
                 disabled={isActionLoading}
-                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200
-                          ${isActionLoading
-                            ? 'bg-gray-600 text-gray-400 cursor-not-allowed' 
-                            : 'bg-gradient-to-r from-green-600 to-emerald-600 text-white hover:shadow-xl hover:shadow-green-500/50 hover:scale-105'
-                          } flex items-center justify-center gap-2`}
+                className={`flex-1 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 flex items-center justify-center gap-2 ${isActionLoading ? 'cursor-not-allowed' : 'hover:scale-105'}`}
+                style={isActionLoading ? {backgroundColor: '#6b7280', color: '#9ca3af'} : {backgroundColor: '#c1e328', color: '#21211f', boxShadow: '0 20px 50px rgba(193, 227, 40, 0.3)'}}
               >
                 {isActionLoading ? (
                   <>
